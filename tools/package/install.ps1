@@ -12,6 +12,9 @@ if ($Uninstall) {
     return
 }
 if (-not (Test-Path $Payload)) { throw "payload.zip not found next to the installer ($Payload)" }
+if (-not (Test-Path "$env:SystemRoot\System32\nvcuda.dll")) {
+    Write-Output "Whisper CUDA runtime missing; transcription will use CPU"
+}
 if (Test-Path $target) { Remove-Item $target -Recurse -Force }   # the program only; data lives elsewhere
 New-Item -ItemType Directory -Force $target | Out-Null
 Expand-Archive -Path $Payload -DestinationPath $target -Force
@@ -21,7 +24,7 @@ $shortcut = $shell.CreateShortcut($link)
 $shortcut.TargetPath = Join-Path $env:SystemRoot 'System32\cmd.exe'
 $shortcut.Arguments = '/c "' + (Join-Path $target 'NODO.cmd') + '"'
 $shortcut.WorkingDirectory = $target
-$shortcut.WindowStyle = 7
+$shortcut.WindowStyle = 1
 $shortcut.Description = 'NODO AI: local meeting memory'
 $shortcut.Save()
 Write-Output "NODO AI installed in $target. Start it from the Start menu."

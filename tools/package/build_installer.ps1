@@ -1,5 +1,5 @@
 # Builds dist\NODO-Setup.exe: bundle -> payload.zip -> IExpress self-extractor (built into Windows).
-param([string]$Python = 'services\api\.venv\Scripts\python.exe')
+param([string]$Python = $(if (Test-Path 'services\api\.venv\Scripts\python.exe') {'services\api\.venv\Scripts\python.exe'} else {'python.exe'}))
 $ErrorActionPreference = 'Stop'
 Set-Location (Resolve-Path "$PSScriptRoot\..\..")
 $work = 'dist\installer'
