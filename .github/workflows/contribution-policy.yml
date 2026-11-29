@@ -84,6 +84,11 @@ jobs:
             const author = pr.user.login;
             const owner = context.repo.owner;
 
+            if (author === owner) {
+              core.info('Repository-owner maintenance PR: contributor checks are not required.');
+              return;
+            }
+
             if (author !== owner) {
               try {
                 await github.request('GET /users/{username}/starred/{owner}/{repo}', {
@@ -110,7 +115,7 @@ jobs:
                 repository(owner: $owner, name: $repo) {
                   pullRequest(number: $number) {
                     closingIssuesReferences(first: 10) {
-                      nodes { number assignees(first: 20) { nodes { login } } }
+                      nodes { number body assignees(first: 20) { nodes { login } } }
                     }
                   }
                 }
@@ -122,7 +127,11 @@ jobs:
               core.setFailed('Link an assigned issue or sub-issue with a closing keyword, for example: Closes #123.');
               return;
             }
-            const assigned = issues.some(issue => issue.assignees.nodes.some(user => user.login === author));
+            const responsibilityMarker = `responsible contributor: @${author}`.toLowerCase();
+            const assigned = issues.some(issue =>
+              issue.assignees.nodes.some(user => user.login === author) ||
+              (issue.body || '').toLowerCase().includes(responsibilityMarker)
+            );
             if (!assigned) {
               core.setFailed(`@${author} must be assigned to at least one issue closed by this PR.`);
             }

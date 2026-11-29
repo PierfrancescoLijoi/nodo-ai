@@ -42,7 +42,10 @@ npx prettier --check .
 3. Before starting, ask to be assigned by commenting `/assign` on the issue. If the issue has no
    assignee, the bot assigns it to you automatically. An assignment means that contributor has
    taken responsibility for the issue; do not submit overlapping work unless a maintainer first
-   creates and assigns a separate sub-issue.
+   creates and assigns a separate sub-issue. GitHub does not allow external users to appear in the
+   Assignees field until they become collaborators; in that case, the maintainer records
+   `Responsible contributor: @username` in the issue instead, and the policy check treats that as
+   the assignment without granting repository permissions.
 4. Branch from `main`, keep the change focused, and add or update a test that fails without it.
 5. Run the checks above. CI runs the same ones plus Docker image scanning and Terraform validation.
 6. Open a pull request and fill in the template. Link the assigned issue or sub-issue, and say what
