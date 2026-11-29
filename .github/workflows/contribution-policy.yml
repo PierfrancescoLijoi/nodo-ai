@@ -84,6 +84,11 @@ jobs:
             const author = pr.user.login;
             const owner = context.repo.owner;
 
+            if (author === owner) {
+              core.info('Repository-owner maintenance PR: contributor checks are not required.');
+              return;
+            }
+
             if (author !== owner) {
               try {
                 await github.request('GET /users/{username}/starred/{owner}/{repo}', {
