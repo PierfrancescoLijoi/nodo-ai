@@ -1,21 +1,25 @@
 # Single-server on-premises reference
 
-This document describes the smallest reproducible, single-host deployment for a private NODO
-installation. It is a deployment contract and a threat-model checklist, not a claim that the local
-Compose stack is production-certified. The current Compose stack is a development/reference stack;
-the Azure Terraform topology remains the supported production design.
+The [local Compose stack](../infra/compose/README.md) starts PostgreSQL, Neo4j and MinIO.
+A one-shot service creates the `nodo-audio` bucket and installs a 30-day expiration rule.
+All published ports bind to loopback. Compose does not start an API, worker, reverse proxy
+or model runtime. The [desktop engine](DESKTOP.md) has its own local storage and runtime.
+
+The sections below propose a single-host integration for a private beta. Connecting those
+services to the application and exercising the deployment gates are outstanding work.
+The [Azure architecture](AZURE-ARCHITECTURE.md) describes a separate deployment.
 
 ## Scope and workload
 
-The host runs the API and local engine plus the stateful services needed for a private beta:
+The proposed host would need these components and data ownership rules:
 
 | Workload | Service | Role | Source of truth |
 | --- | --- | --- | --- |
 | HTTP API / web client | NODO API and web process | authentication, meetings, query, review and export | no durable state in the process |
 | Relational data | PostgreSQL with pgvector | meetings, transcript versions, ACLs, claims and audit | yes |
 | Graph projection | Neo4j Community | derived entities and relationships | no; rebuildable |
-| Object storage | MinIO | encrypted audio chunks and exports | audio and export originals |
-| Background work | API worker/queue process | ingestion, extraction and projection updates | jobs are idempotent |
+| Object storage | MinIO | audio chunks and exports, with encryption to configure and verify | audio and export originals |
+| Background work | API worker/queue process | ingestion, extraction and projection updates | job retries must be idempotent |
 
 The reference workload is a small private beta: up to 20 users, about six 45-minute meetings per
 user per week, and one or two concurrent ingestion jobs. Increase resources or split the services
@@ -81,7 +85,10 @@ Local-first mode must not make outbound model calls implicitly. The API should f
 OIDC or storage secret is missing, and logs must contain correlation ids rather than transcript text,
 audio, access tokens or model prompts.
 
-## Data flow and deletion
+## Proposed data flow and deletion acceptance test
+
+Exercise this flow with synthetic data once the application is connected to the stores.
+Record evidence at each step. Bucket expiration alone cannot verify workspace deletion.
 
 1. A user authenticates and explicitly attests before recording.
 2. The API creates the meeting and an upload session; audio is stored in MinIO in chunks.
@@ -106,4 +113,3 @@ Then start it only with test data, inspect health checks, and run the API test s
 prove production readiness, backup recovery, GPU performance, TLS configuration, OIDC federation,
 or legal compliance. Those gates remain in [FIRST-DEPLOY.md](FIRST-DEPLOY.md),
 [RUNBOOKS.md](RUNBOOKS.md), and [COMPLIANCE.md](COMPLIANCE.md).
-
