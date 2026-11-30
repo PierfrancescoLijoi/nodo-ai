@@ -45,7 +45,9 @@ npx prettier --check .
    creates and assigns a separate sub-issue. GitHub does not allow external users to appear in the
    Assignees field until they become collaborators; in that case, the maintainer records
    `Responsible contributor: @username` in the issue instead, and the policy check treats that as
-   the assignment without granting repository permissions.
+   the assignment without granting repository permissions. After 20 pull requests have been
+   merged, the contributor is automatically invited as a collaborator with the minimum `triage`
+   role. The invitation must be accepted on GitHub before the new permissions take effect.
 4. Branch from `main`, keep the change focused, and add or update a test that fails without it.
 5. Run the checks above. CI runs the same ones plus Docker image scanning and Terraform validation.
 6. Open a pull request and fill in the template. Link the assigned issue or sub-issue, and say what
