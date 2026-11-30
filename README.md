@@ -640,6 +640,7 @@ NODO AI is open source under the [MIT License](LICENSE). Copyright 2026 Pierfran
 | API contract                                           | [docs/API-V1.md](docs/API-V1.md)                                           |
 | Desktop installation and local data                    | [docs/DESKTOP.md](docs/DESKTOP.md)                                         |
 | First Azure deployment                                 | [docs/FIRST-DEPLOY.md](docs/FIRST-DEPLOY.md)                               |
+| Single-server on-prem requirements and data flows      | [docs/ON-PREM-SINGLE-SERVER.md](docs/ON-PREM-SINGLE-SERVER.md)               |
 | Operations and incident response                       | [docs/RUNBOOKS.md](docs/RUNBOOKS.md)                                       |
 | Security, GDPR and AI transparency controls            | [docs/COMPLIANCE.md](docs/COMPLIANCE.md)                                   |
 | Capacity assumptions                                   | [docs/CAPACITY-MODEL.md](docs/CAPACITY-MODEL.md)                           |
