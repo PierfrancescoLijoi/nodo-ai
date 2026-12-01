@@ -7,12 +7,14 @@ import { ApiError, createApiClient } from '@/lib/api/client';
 import { createLocalEngineApi, type LocalEngineApi } from '@/lib/api/local';
 import { createRepository, type Repository } from '@/lib/api/repository';
 import { createVoiceApi, type VoiceApi } from '@/lib/api/voice';
+import { createZoomApi, type ZoomApi } from '@/lib/api/zoom';
 import type { Connection } from '@/lib/runtime/connection';
 import { useAuth } from './auth';
 
 interface Data {
   repository: Repository;
   voice: VoiceApi;
+  zoom: ZoomApi;
   /** Present on the local engine only. */
   engine?: LocalEngineApi;
 }
@@ -51,6 +53,7 @@ export function DataProvider({ connection, children }: { connection: Connection;
     return {
       repository: createRepository(client, { mode: connection.mode === 'local' ? 'local' : 'azure' }),
       voice: createVoiceApi(client, baseUrl),
+      zoom: createZoomApi(client),
       ...(connection.mode === 'local' ? { engine: createLocalEngineApi(client) } : {}),
     };
   }, [auth.getAccessToken, auth.signOut, connection]);
@@ -73,6 +76,12 @@ export function useVoiceApi(): VoiceApi {
   const value = useContext(DataContext);
   if (!value) throw new Error('useVoiceApi must be used inside DataProvider');
   return value.voice;
+}
+
+export function useZoomApi(): ZoomApi {
+  const value = useContext(DataContext);
+  if (!value) throw new Error('useZoomApi must be used inside DataProvider');
+  return value.zoom;
 }
 
 /** The local engine's own routes; undefined when the page talks to Azure. */

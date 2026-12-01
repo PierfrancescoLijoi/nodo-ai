@@ -325,6 +325,15 @@ const da = {
     dataSourceLocal: 'Motor på denne computer',
     signedIn: 'Logget ind',
     signOut: 'Log ud',
+    zoom: {
+      title: 'Zoom',
+      body: 'Forbind Zoom og importer cloud-transskriptioner som søgbare NODO-møder.',
+      connect: 'Forbind Zoom',
+      connected: 'Zoom er forbundet. Vælg en optagelse, der skal importeres.',
+      consent: 'Jeg har informeret deltagerne og kontrolleret, at transskriptionerne må importeres og behandles.',
+      import: 'Importer transskription',
+      disconnect: 'Afbryd Zoom',
+    },
     forgetAzure: 'Glem Azure-forbindelsen',
     engine: {
       title: 'Motor',

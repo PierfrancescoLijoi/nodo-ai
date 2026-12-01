@@ -326,6 +326,15 @@ const en = {
     dataSourceLocal: 'Engine on this computer',
     signedIn: 'Signed in',
     signOut: 'Sign out',
+    zoom: {
+      title: 'Zoom',
+      body: 'Connect Zoom and import cloud transcripts as searchable NODO meetings.',
+      connect: 'Connect Zoom',
+      connected: 'Zoom is connected. Select a recording to import.',
+      consent: 'I informed the participants and verified that I may import and process these transcripts.',
+      import: 'Import transcript',
+      disconnect: 'Disconnect Zoom',
+    },
     forgetAzure: 'Forget Azure connection',
     engine: {
       title: 'Engine',

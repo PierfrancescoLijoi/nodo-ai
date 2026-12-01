@@ -345,6 +345,15 @@ const pl = {
     dataSourceLocal: 'Silnik na tym komputerze',
     signedIn: 'Zalogowano',
     signOut: 'Wyloguj się',
+    zoom: {
+      title: 'Zoom',
+      body: 'Połącz Zoom i importuj transkrypcje z chmury jako przeszukiwalne spotkania NODO.',
+      connect: 'Połącz Zoom',
+      connected: 'Zoom jest połączony. Wybierz nagranie do importu.',
+      consent: 'Poinformowano uczestników i potwierdzono prawo do importu i przetwarzania transkrypcji.',
+      import: 'Importuj transkrypcję',
+      disconnect: 'Odłącz Zoom',
+    },
     forgetAzure: 'Zapomnij połączenie z Azure',
     engine: {
       title: 'Silnik',

@@ -2847,6 +2847,33 @@
         ],
         "title": "WatchFolderOutput",
         "type": "object"
+      },
+      "ZoomImportInput": {
+        "properties": {
+          "acknowledged": {
+            "title": "Acknowledged",
+            "type": "boolean"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/Locale",
+            "default": "en"
+          },
+          "provider_id": {
+            "title": "Provider Id",
+            "type": "string"
+          },
+          "retention_days": {
+            "default": 30,
+            "title": "Retention Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "provider_id",
+          "acknowledged"
+        ],
+        "title": "ZoomImportInput",
+        "type": "object"
       }
     }
   },
@@ -3313,6 +3340,218 @@
           }
         },
         "summary": "Suggest Concept Parents"
+      }
+    },
+    "/v1/connectors/zoom": {
+      "delete": {
+        "operationId": "disconnect_v1_connectors_zoom_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Disconnect",
+        "tags": [
+          "connectors"
+        ]
+      }
+    },
+    "/v1/connectors/zoom/authorize": {
+      "post": {
+        "operationId": "authorize_v1_connectors_zoom_authorize_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Authorize V1 Connectors Zoom Authorize Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Authorize",
+        "tags": [
+          "connectors"
+        ]
+      }
+    },
+    "/v1/connectors/zoom/callback": {
+      "get": {
+        "operationId": "callback_v1_connectors_zoom_callback_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "required": true,
+            "schema": {
+              "title": "State",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Callback",
+        "tags": [
+          "connectors"
+        ]
+      }
+    },
+    "/v1/connectors/zoom/recordings": {
+      "get": {
+        "operationId": "recordings_v1_connectors_zoom_recordings_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recordings",
+        "tags": [
+          "connectors"
+        ]
+      }
+    },
+    "/v1/connectors/zoom/recordings/import": {
+      "post": {
+        "operationId": "import_recording_v1_connectors_zoom_recordings_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZoomImportInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Import Recording",
+        "tags": [
+          "connectors"
+        ]
+      }
+    },
+    "/v1/connectors/zoom/status": {
+      "get": {
+        "operationId": "connection_status_v1_connectors_zoom_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Connection Status",
+        "tags": [
+          "connectors"
+        ]
       }
     },
     "/v1/export": {
