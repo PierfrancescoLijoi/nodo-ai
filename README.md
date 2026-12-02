@@ -634,6 +634,7 @@ NODO AI is open source under the [MIT License](LICENSE). Copyright 2026 Pierfran
 | Solution architecture and quality attributes           | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)                               |
 | C4 system, container, deployment and voice views       | [docs/architecture](docs/architecture)                                     |
 | Azure topology and verification status                 | [docs/AZURE-ARCHITECTURE.md](docs/AZURE-ARCHITECTURE.md)                   |
+| Single-server on-premises architecture and runbook     | [docs/ON-PREM-SINGLE-SERVER.md](docs/ON-PREM-SINGLE-SERVER.md)             |
 | How to draw the architecture diagrams in draw.io       | [docs/DIAGRAMS.md](docs/DIAGRAMS.md)                                       |
 | Verifying the Terraform before it meets a real account | [docs/IAC-CONFIDENCE.md](docs/IAC-CONFIDENCE.md)                           |
 | Real-time voice design and measured gateway behavior   | [docs/VOICE-REALTIME-ARCHITECTURE.md](docs/VOICE-REALTIME-ARCHITECTURE.md) |
