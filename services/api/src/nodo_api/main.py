@@ -93,6 +93,7 @@ class AppContainer:
     page_service: PageService | None = None
     page_health: PageHealthService | None = None
     graph_insights: GraphInsightService | None = None
+    zoom: Any = None
 
 
 @asynccontextmanager
@@ -120,6 +121,7 @@ async def _lifespan(app: FastAPI):
         finally:
             if runtime is not None:
                 runtime.stop()
+            app.state.container.zoom.close()
 
 
 def create_app(
@@ -147,9 +149,10 @@ def create_app(
     app.include_router(router)
     # The capability route also serves the in-memory development engine. Other local-only routes
     # need a LocalRuntime and remain mounted below only for backend=local.
-    from nodo_api.api import local, mcp
+    from nodo_api.api import local, mcp, zoom
 
     app.include_router(local.source_upload_router)
+    app.include_router(zoom.router)
     _configure_voice(app, effective_settings, voice_factory)
     _configure_cors(app, effective_settings)
     _configure_middleware(app)
@@ -222,6 +225,8 @@ def _only_loopback_hosts(app: FastAPI, settings: Settings) -> None:
 
 
 def _container(settings: Settings, key_provider) -> AppContainer:
+    from nodo_api.connectors.zoom import ZoomConnector
+
     a = build_adapters(settings)
     meeting_service = MeetingService(
         a.meetings,
@@ -338,6 +343,7 @@ def _container(settings: Settings, key_provider) -> AppContainer:
         page_service=page_service,
         page_health=page_health,
         graph_insights=graph_insights,
+        zoom=ZoomConnector(settings),
     )
 
 

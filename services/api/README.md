@@ -38,6 +38,31 @@ Generate the checked-in API contract with:
 
 To replace an adapter, implement the matching protocol in `ports/protocols.py` and inject it when building the application container. Keep `workspace_id` explicit on every operation and preserve the pre-retrieval ACL boundary.
 
+## Zoom connector
+
+Create a **user-managed OAuth app** in the Zoom App Marketplace and enable the cloud-recording
+read scope (`cloud_recording:read:list_user_recordings` or the legacy `recording:read`). Register
+the callback URL exactly as configured below:
+
+```powershell
+$env:NODO_ZOOM_CLIENT_ID = "..."
+$env:NODO_ZOOM_CLIENT_SECRET = "..."
+$env:NODO_ZOOM_REDIRECT_URI = "http://localhost:8765/v1/connectors/zoom/callback"
+```
+
+An authenticated NODO client starts the connection with
+`POST /v1/connectors/zoom/authorize`, opens the returned `authorization_url`, and Zoom calls the
+callback. The Settings screen then lists the authorized user's cloud recordings, follows Zoom
+pagination, refreshes expired access tokens automatically, and imports a selected VTT transcript
+after the user confirms the recording declaration. Imported meetings are searchable immediately
+and queued for graph extraction. Use `GET /v1/connectors/zoom/status` to inspect the connection and
+`DELETE /v1/connectors/zoom` to disconnect.
+
+On the local backend OAuth tokens are encrypted at rest in `zoom-credentials.enc`; memory and test
+backends keep them only in process. Tokens are never included in API responses or logs. Disconnecting
+removes the stored credential. Recording audio is not downloaded: Zoom's completed transcript is
+imported, preserving timestamps while avoiding a second transcription pass.
+
 
 ## Azure backend
 

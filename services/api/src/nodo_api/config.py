@@ -39,6 +39,13 @@ class Settings(BaseSettings):
     graph_node_limit: int = Field(default=50, ge=1, le=500)
     cors_origins: tuple[str, ...] = ()
 
+    # Optional Zoom user-managed OAuth connector. Tokens are held in memory by the first
+    # implementation, so a restart deliberately requires reconnecting instead of writing secrets
+    # to an unencrypted local file.
+    zoom_client_id: str | None = None
+    zoom_client_secret: SecretStr | None = Field(default=None, repr=False)
+    zoom_redirect_uri: str | None = None
+
     # Azure backend (ADR-010). backend=memory keeps the in-memory adapters for tests.
     backend: Literal["memory", "azure", "local"] = "memory"
     # Local backend (ADR-014): everything on this computer. auth_mode=local accepts one secret
@@ -168,6 +175,7 @@ class Settings(BaseSettings):
             self._validate_oidc()
         if self.backend == "azure":
             self._validate_azure(development)
+        self._validate_zoom()
         if not development and (
             self.attestation_hmac_key == DEV_ATTESTATION_KEY
             or len(self.attestation_hmac_key) < MIN_PRODUCTION_KEY_LENGTH
@@ -177,6 +185,20 @@ class Settings(BaseSettings):
                 "characters is required outside dev and test"
             )
         return self
+
+    def _validate_zoom(self) -> None:
+        configured = (self.zoom_client_id, self.zoom_client_secret, self.zoom_redirect_uri)
+        if any(configured) and not all(configured):
+            raise ValueError(
+                "Zoom requires NODO_ZOOM_CLIENT_ID, NODO_ZOOM_CLIENT_SECRET, and "
+                "NODO_ZOOM_REDIRECT_URI"
+            )
+        if self.zoom_redirect_uri and not (
+            self.zoom_redirect_uri.startswith("https://")
+            or self.zoom_redirect_uri.startswith("http://localhost:")
+            or self.zoom_redirect_uri.startswith("http://127.0.0.1:")
+        ):
+            raise ValueError("The Zoom redirect URI must use HTTPS or a loopback development URL")
 
     def _validate_local(self) -> None:
         if self.backend != "local":

@@ -331,6 +331,16 @@ const it = {
     dataSourceLocal: 'Motore su questo computer',
     signedIn: 'Accesso effettuato',
     signOut: 'Esci',
+    zoom: {
+      title: 'Zoom',
+      body: 'Connetti Zoom e importa le trascrizioni cloud come riunioni NODO ricercabili.',
+      connect: 'Connetti Zoom',
+      connected: 'Zoom è connesso. Seleziona una registrazione da importare.',
+      consent:
+        'Ho informato i partecipanti e verificato di poter importare ed elaborare queste trascrizioni.',
+      import: 'Importa trascrizione',
+      disconnect: 'Disconnetti Zoom',
+    },
     forgetAzure: 'Dimentica connessione Azure',
     engine: {
       title: 'Motore',
