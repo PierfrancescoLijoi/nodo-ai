@@ -330,7 +330,8 @@ const da = {
       body: 'Forbind Zoom og importer cloud-transskriptioner som søgbare NODO-møder.',
       connect: 'Forbind Zoom',
       connected: 'Zoom er forbundet. Vælg en optagelse, der skal importeres.',
-      consent: 'Jeg har informeret deltagerne og kontrolleret, at transskriptionerne må importeres og behandles.',
+      consent:
+        'Jeg har informeret deltagerne og kontrolleret, at transskriptionerne må importeres og behandles.',
       import: 'Importer transskription',
       disconnect: 'Afbryd Zoom',
     },

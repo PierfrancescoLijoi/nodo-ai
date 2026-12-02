@@ -336,7 +336,8 @@ const it = {
       body: 'Connetti Zoom e importa le trascrizioni cloud come riunioni NODO ricercabili.',
       connect: 'Connetti Zoom',
       connected: 'Zoom è connesso. Seleziona una registrazione da importare.',
-      consent: 'Ho informato i partecipanti e verificato di poter importare ed elaborare queste trascrizioni.',
+      consent:
+        'Ho informato i partecipanti e verificato di poter importare ed elaborare queste trascrizioni.',
       import: 'Importa trascrizione',
       disconnect: 'Disconnetti Zoom',
     },

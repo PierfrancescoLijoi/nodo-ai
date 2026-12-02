@@ -65,7 +65,11 @@ export function ZoomSection() {
           <>
             <p className={styles.muted}>{t('settings.zoom.connected')}</p>
             <label className={styles.choice}>
-              <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+              />
               {t('settings.zoom.consent')}
             </label>
             {recordings.isError ? <ErrorNotice onRetry={() => void recordings.refetch()} /> : null}
@@ -76,7 +80,11 @@ export function ZoomSection() {
                   <span className={styles.muted}>{recording.start_time?.slice(0, 10)}</span>
                   <Button
                     variant="secondary"
-                    disabled={!consent || importing.isPending || !recording.files.some((f) => f.file_type === 'TRANSCRIPT')}
+                    disabled={
+                      !consent ||
+                      importing.isPending ||
+                      !recording.files.some((f) => f.file_type === 'TRANSCRIPT')
+                    }
                     onClick={() => importing.mutate(recording.provider_id)}
                   >
                     {t('settings.zoom.import')}
