@@ -15,6 +15,7 @@ import { AzureSyncSection } from './AzureSyncSection';
 import { EngineSection } from './EngineSection';
 import { ExportSection } from './ExportSection';
 import { IndexSection } from './IndexSection';
+import { ZoomSection } from './ZoomSection';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 const RETENTION: RetentionDays[] = [7, 30, 90];
@@ -79,6 +80,8 @@ export function SettingsScreen() {
           <AzureSyncSection engine={engine} />
         </>
       ) : null}
+
+      <ZoomSection />
 
       <section className={styles.section}>
         <SectionHeader title={t('settings.language')} />

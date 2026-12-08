@@ -213,6 +213,56 @@ class MeetingService:
         self._jobs.publish_once(workspace_id, meeting_id, "transcribe", {"meeting_id": meeting_id})
         return updated
 
+    def import_transcript(
+        self,
+        workspace_id: str,
+        user_id: str,
+        provider_key: str,
+        attestation_payload: dict[str, Any],
+        title: str,
+        created_at: datetime,
+        duration_ms: int,
+        segments: tuple[TranscriptSegment, ...],
+    ) -> Meeting:
+        """Store a provider transcript as a normal, searchable NODO meeting.
+
+        The provider key is the idempotency boundary: repeating a webhook or a manual import does
+        not create another meeting. Consent is attested by NODO before any provider text is stored.
+        """
+        meeting = self.create(
+            workspace_id,
+            user_id,
+            f"provider:{provider_key}",
+            attestation_payload,
+            title=title,
+        )
+        try:
+            self._transcripts.latest(workspace_id, meeting.id)
+        except NotFoundError:
+            imported = tuple(replace(segment, meeting_id=meeting.id) for segment in segments)
+            self._transcripts.add_version(workspace_id, meeting.id, imported)
+            self._retriever.index(workspace_id, user_id, imported)
+        ready = replace(
+            meeting,
+            created_at=created_at,
+            state=MeetingState.READY,
+            duration_ms=duration_ms,
+        )
+        ready = self._meetings.save(workspace_id, ready)
+        self._jobs.publish_once(
+            workspace_id,
+            f"{meeting.id}:provider-import",
+            "reanalyze",
+            {"meeting_id": meeting.id},
+        )
+        self._audit.append(
+            workspace_id,
+            "provider_meeting_imported",
+            {"meeting_id": meeting.id, "provider": provider_key.split(":", 1)[0]},
+        )
+        invalidate(self._answers, workspace_id, user_id)
+        return ready
+
     def review(
         self,
         workspace_id: str,
